@@ -2,7 +2,16 @@
 
 Project generation, application checks, multi-device development, builds and migration tools for Arcane UI.
 
-Install the Dart and Flutter SDKs and activate jaspr_cli 0.23.5. Run `arcane doctor`, then `arcane create field_notes`. In the new directory run `arcane check`, `arcane build web` and `arcane run web macos` on macOS. Use a device ID from doctor on other systems. The inventory command requires the Arcane Jaspr repository.
+Install the Dart and Flutter SDKs, then run these commands to create a project with the beta CLI.
+
+```sh
+dart pub global activate jaspr_cli 0.23.5
+dart pub global activate arcane_ui_cli 0.1.0-beta.1
+arcane doctor
+arcane create field_notes
+```
+
+In the new directory run `arcane check`, `arcane build web` and `arcane run web macos` on macOS. Use a device ID from doctor on other systems. The inventory command requires the Arcane Jaspr repository.
 
 For a project with manual GitHub Actions builds, use `arcane create field_notes --ci`. The checkout generator includes local copies of the six framework dependencies so the project can move to another machine. The staged generator uses version constraints for hosted packages. The generated workflow builds web, Android, unsigned iOS, macOS, Windows and Linux artifacts. It does not submit builds or publish packages when you create the project.
 
