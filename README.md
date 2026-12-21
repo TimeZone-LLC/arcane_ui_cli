@@ -2,6 +2,8 @@
 
 Project generation, application checks, multi-device development, builds and migration tools for Arcane UI.
 
+[Guide](https://timezone-llc.github.io/arcane_ui_cli/) · [API reference](https://pub.dev/documentation/arcane_ui_cli/latest/) · [pub.dev](https://pub.dev/packages/arcane_ui_cli)
+
 Install the Dart and Flutter SDKs, then run these commands to create a project with the beta CLI.
 
 ```sh
