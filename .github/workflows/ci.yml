@@ -1,0 +1,32 @@
+name: Package checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.9'
+          channel: stable
+      - run: dart pub get
+      - run: dart analyze
+      - run: dart test
+      - name: Check a generated project outside the checkout
+        run: |
+          dart run bin/arcane.dart create "$RUNNER_TEMP/field_notes" --no-pub --ci
+          cd "$RUNNER_TEMP/field_notes"
+          dart pub get --directory=app
+          dart pub get --directory=web
+          (cd native && flutter pub get)
+          dart "$GITHUB_WORKSPACE/bin/arcane.dart" check

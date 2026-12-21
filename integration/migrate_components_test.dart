@@ -1,15 +1,15 @@
 import 'dart:io';
 
-import 'package:arcane_ui_cli/arcane_ui_cli.dart';
 import 'package:arcane_ui_cli/src/migration.dart';
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
 import 'cli_test.dart' show migrateRendererSample;
+import 'workspace.dart';
 
 void main() {
   test('migrates direct component and renderer imports used in applications', () async {
-    final root = await frameworkRoot();
+    final root = workspaceRoot;
     final dir = Directory.systemTemp.createTempSync('direct_components_');
     addTearDown(() => dir.deleteSync(recursive: true));
     final file = File(p.join(dir.path, 'controls.dart'))
@@ -61,7 +61,7 @@ void main() {
   }, timeout: const Timeout(Duration(minutes: 8)));
 
   test('migrates palette choices and literal decorations without losing values', () async {
-    final root = await frameworkRoot();
+    final root = workspaceRoot;
     final dir = Directory.systemTemp.createTempSync('direct_tokens_');
     addTearDown(() => dir.deleteSync(recursive: true));
     final file = File(p.join(dir.path, 'tokens.dart'))

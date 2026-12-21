@@ -5,6 +5,8 @@ import 'package:arcane_ui_cli/src/migration.dart';
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
+import 'workspace.dart';
+
 void main() {
   late Directory folder;
   late Directory lib;
@@ -16,8 +18,8 @@ void main() {
     return file..writeAsStringSync(body);
   }
 
-  setUp(() async {
-    root = await frameworkRoot();
+  setUp(() {
+    root = workspaceRoot;
     folder = Directory.systemTemp.createTempSync('arcane multiple files ');
     lib = Directory(p.join(folder.path, 'lib'))..createSync();
     addTearDown(() => folder.deleteSync(recursive: true));

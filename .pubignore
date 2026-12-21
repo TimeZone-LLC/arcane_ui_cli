@@ -1,0 +1,17 @@
+.dart_tool/
+.packages
+.pub/
+build/
+coverage/
+pubspec.lock
+pubspec_overrides.yaml
+.flutter-plugins*
+.idea/
+*.iml
+.DS_Store
+.github/
+test/
+benchmark/
+tool/
+doc/
+integration/

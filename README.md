@@ -11,9 +11,9 @@ arcane doctor
 arcane create field_notes
 ```
 
-In the new directory run `arcane check`, `arcane build web` and `arcane run web macos` on macOS. Use a device ID from doctor on other systems. The inventory command requires the Arcane Jaspr repository.
+In the new directory run `arcane check`, `arcane build web` and `arcane run web macos` on macOS. Use a device ID from doctor on other systems. Run `arcane inventory` from a resolved Arcane Jaspr preview checkout.
 
-For a project with manual GitHub Actions builds, use `arcane create field_notes --ci`. The checkout generator includes local copies of the six framework dependencies so the project can move to another machine. The staged generator uses version constraints for hosted packages. The generated workflow builds web, Android, unsigned iOS, macOS, Windows and Linux artifacts. It does not submit builds or publish packages when you create the project.
+For a project with manual GitHub Actions builds, use `arcane create field_notes --ci`. The bundled templates use hosted Arcane UI dependencies from pub.dev. The generated workflow builds web, Android, unsigned iOS, macOS, Windows and Linux artifacts. It does not submit builds or publish packages when you create the project.
 
 Run `arcane verify-themes` in a generated project to validate the theme presets, renderer coverage and the web and Flutter tests. Install Node.js and npm, then set CHROME_EXECUTABLE to your Chromium executable. The command installs missing Playwright and axe-core dependencies in the project test folder. For mobile touch and desktop slider checks in WebKit, run `npm install && npx playwright install webkit` inside `test`, then run `arcane verify-themes --webkit` from the project root.
 
@@ -37,3 +37,22 @@ Direct imports of PasswordPolicy, Colors, IconData, spacing presets and named fa
 Keep platform code outside the selected directory. Move converted files into the generated app, leave browser dependencies in the web host and run `arcane check` from the project root.
 
 This preview targets Dart 3.13. Use matching preview versions across the shared app and hosts. The Windows x64 preview was cross-compiled and exercised under Wine. Native Windows and physical phone verification remain open.
+
+## Develop the CLI
+
+From this repository, run `dart pub get`, `dart analyze` and `dart test`. The project generator reads `lib/src/showcase.json`. The distribution tests check the bundle against `lib/src/template.dart`, including the generated manifests, workflow and browser helpers.
+
+To test generation from a local checkout, run `dart run bin/arcane.dart create ../field_notes --ci` with Flutter on your path. Use an empty destination.
+
+### Compare migrations with Arcane Jaspr
+
+The optional tests under `integration/` compile examples with the original API and compare them with the migrated code. Set `ARCANE_JASPR_ROOT` to a local checkout of the [Arcane Jaspr preview](https://github.com/TimeZone-LLC/arcane_jaspr/tree/724140246fb783f50217f9876af8994715e325d1). Resolve the original packages before running the comparison.
+
+```sh
+export ARCANE_JASPR_ROOT=/path/to/arcane_jaspr
+dart pub get --directory="$ARCANE_JASPR_ROOT"
+dart pub get --directory="$ARCANE_JASPR_ROOT/packages/arcane_ui"
+dart test integration
+```
+
+The [workspace tools](https://github.com/TimeZone-LLC/arcane_jaspr/tree/724140246fb783f50217f9876af8994715e325d1/packages/arcane_ui_cli/tool) generate icons and templates, measure widget coverage and stage the complete framework. Run those tools in the original checkout using its [release instructions](https://github.com/TimeZone-LLC/arcane_jaspr/blob/724140246fb783f50217f9876af8994715e325d1/doc/arcane_ui/release.md).
