@@ -28,7 +28,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: TimeZone-LLC/arcane_ui
-          ref: ed315b9fea7e011812a298565a28b0e2455b101c
+          ref: 670d9cf9ecdfb2f639952c9d22c4c50ce6fab297
           path: _core
           persist-credentials: false
       - uses: actions/setup-python@v7
