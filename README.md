@@ -4,11 +4,11 @@ Project generation, application checks, multi-device development, builds and mig
 
 [Guide](https://timezone-llc.github.io/arcane_ui_cli/) · [API reference](https://pub.dev/documentation/arcane_ui_cli/latest/) · [pub.dev](https://pub.dev/packages/arcane_ui_cli)
 
-Install the Dart and Flutter SDKs, then run these commands to create a project with the beta CLI.
+Install the Dart and Flutter SDKs, then run these commands to create a project.
 
 ```sh
 dart pub global activate jaspr_cli 0.23.5
-dart pub global activate arcane_ui_cli 0.1.0-beta.1
+dart pub global activate arcane_ui_cli 0.5.0
 arcane doctor
 arcane create field_notes
 ```
@@ -38,7 +38,7 @@ Direct imports of PasswordPolicy, Colors, IconData, spacing presets and named fa
 
 Keep platform code outside the selected directory. Move converted files into the generated app, leave browser dependencies in the web host and run `arcane check` from the project root.
 
-This preview targets Dart 3.13. Use matching preview versions across the shared app and hosts. The Windows x64 preview was cross-compiled and exercised under Wine. Native Windows and physical phone verification remain open.
+Version 0.5.0 targets Dart 3.13. Use the same version of every Arcane UI package across the shared app and hosts. The 0.1.0 preview ran under Wine as a cross-compiled Windows x64 build. Version 0.5.0 has not been tested on Windows or on a physical phone.
 
 ## Develop the CLI
 

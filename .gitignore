@@ -10,3 +10,4 @@ pubspec_overrides.yaml
 *.iml
 .DS_Store
 test/failures/
+CHANGELOG.md
