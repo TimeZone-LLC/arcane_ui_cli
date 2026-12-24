@@ -1,12 +1,12 @@
 ## Getting started
 
-The `arcane` command creates a shared Dart application with a Jaspr web host and a Flutter native host. Install the [Flutter SDK](https://docs.flutter.dev/get-started/install) first. The generator calls `flutter create` even when your first target is the browser. Version 0.5.0 was tested with Dart 3.13.7 and Flutter 3.47.9.
+The `arcane` command creates a shared Dart application with a Jaspr web host and a Flutter native host. Install the [Flutter SDK](https://docs.flutter.dev/get-started/install) first. The generator calls `flutter create` even when your first target is the browser. Version 0.6.0 was tested with Dart 3.13.7 and Flutter 3.47.9.
 
 Install both command-line tools and check which targets your machine can run.
 
 ```sh
 dart pub global activate jaspr_cli 0.23.5
-dart pub global activate arcane_ui_cli 0.5.0
+dart pub global activate arcane_ui_cli 0.6.0
 arcane doctor
 ```
 
