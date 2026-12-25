@@ -8,7 +8,7 @@ Install the Dart and Flutter SDKs, then run these commands to create a project.
 
 ```sh
 dart pub global activate jaspr_cli 0.23.5
-dart pub global activate arcane_ui_cli 0.6.0
+dart pub global activate arcane_ui_cli 0.6.1
 arcane doctor
 arcane create field_notes
 ```
@@ -38,7 +38,7 @@ Direct imports of PasswordPolicy, Colors, IconData, spacing presets and named fa
 
 Keep platform code outside the selected directory. Move converted files into the generated app, leave browser dependencies in the web host and run `arcane check` from the project root.
 
-Version 0.6.0 targets Dart 3.13. Use the same version of every Arcane UI package across the shared app and hosts. The 0.1.0 preview ran under Wine as a cross-compiled Windows x64 build. Version 0.6.0 has not been tested on Windows or on a physical phone.
+Version 0.6.1 targets Dart 3.13. Use the same version of every Arcane UI package across the shared app and hosts. The 0.1.0 preview ran under Wine as a cross-compiled Windows x64 build. Version 0.6.1 has not been tested on Windows or on a physical phone.
 
 ## Develop the CLI
 
