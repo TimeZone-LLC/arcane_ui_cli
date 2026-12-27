@@ -59,7 +59,7 @@ name: local_fixture
 environment:
   sdk: ^3.13.0
 dependencies:
-  arcane_ui: ^0.6.1
+  arcane_ui: ^0.7.0
 """);
     final resolved = await Process.run(Platform.resolvedExecutable, [
       'pub',
